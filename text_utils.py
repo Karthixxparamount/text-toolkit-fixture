@@ -13,7 +13,8 @@ def is_palindrome(text: str) -> bool:
     phrases like "A man, a plan, a canal: Panama" count as palindromes,
     not just single lowercase words.
     """
-    return text == text[::-1]
+    normalized = "".join(char.lower() for char in text if char.isalnum())
+    return normalized == normalized[::-1]
 
 
 def unique_words(text: str) -> list[str]:
